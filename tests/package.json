@@ -1,0 +1,12 @@
+{
+  "name": "chat-ji-piti-tests",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end checks for chat鸡䴙䴘 (Playwright + local Range server).",
+  "scripts": {
+    "test": "node smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

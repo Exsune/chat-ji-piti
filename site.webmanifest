@@ -1,0 +1,19 @@
+{
+  "name": "chat鸡䴙䴘 · 只会鸟叫的 AI",
+  "short_name": "鸡䴙䴘",
+  "description": "无论你问什么，都只用真实鸟鸣回答你的恶搞 AI 聊天页。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1F3EC",
+  "theme_color": "#12261F",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

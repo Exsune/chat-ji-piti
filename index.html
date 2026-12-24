@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>chat鸡䴙䴘 · 只会鸟叫的 AI</title>
+  <meta name="description" content="chat鸡䴙䴘是一个一本正经的恶搞 AI 聊天页：无论你问什么，它都只会用一段真实鸟鸣来回答你。内置 25 种鸟、71 段来自 iNaturalist 的 CC 授权录音。">
+  <meta name="theme-color" content="#12261F">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="chat鸡䴙䴘 · 只会鸟叫的 AI">
+  <meta property="og:description" content="尽管问。鸡䴙䴘不负责回答，只负责挑一段真鸟叫放给您听。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="dataset/manifest.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#composer-input">跳到输入框</a>
+  <noscript>
+    <p class="noscript-note">chat鸡䴙䴘需要启用 JavaScript 才能挑鸟、放鸟叫。请在浏览器里允许本页运行脚本后刷新。</p>
+  </noscript>
+
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.3v13.4c0 .5.6.8 1 .5l10.4-6.7c.4-.2.4-.8 0-1L9 4.8c-.4-.3-1 0-1 .5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5V9H9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 0 1 14.3-6.2M20.5 3v5h-5M20.5 12a8.5 8.5 0 0 1-14.3 6.2M3.5 21v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.3h6.2a1.5 1.5 0 0 0 1.5-1.3L17.5 7M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10.4 5.2 8.2 4.5 5 4.5H3v13h2c3.2 0 5.4.7 7 2 1.6-1.3 3.8-2 7-2h2v-13h-2c-3.2 0-5.4.7-7 2zM12 6.6v12.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 11v5.5M12 7.5v.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5.5M5.8 11.7L12 5.5l6.2 6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="app">
+    <div class="sidebar-scrim" id="sidebar-scrim" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="对话侧栏">
+      <div class="sidebar-head">
+        <a class="brand" href="./" aria-label="chat鸡䴙䴘 首页">
+          <img class="brand-mark" src="assets/img/grebe-mark.svg" width="38" height="38" alt="">
+          <span class="brand-word" translate="no"><span class="brand-chat">chat</span><span class="brand-zh">鸡䴙䴘</span></span>
+        </a>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="关闭侧栏">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" id="new-chat-btn" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+        <span>新对话</span>
+      </button>
+
+      <nav class="history" aria-label="对话记录">
+        <p class="sidebar-label">最近对话</p>
+        <ul class="history-list" id="history-list"></ul>
+        <p class="history-empty" id="history-empty">还没有对话。<br>问点什么，让鸟叫给你听。</p>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="side-action" id="open-gallery" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <span class="side-action-label">鸟鸣图鉴</span>
+          <span class="side-count" id="gallery-count">25 种</span>
+        </button>
+        <button class="side-action" id="open-about" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <span class="side-action-label">关于鸡䴙䴘</span>
+        </button>
+        <p class="sidebar-fineprint">开源恶搞项目，与 OpenAI 没有任何关系。</p>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <h1 class="sr-only">chat鸡䴙䴘 · 只会鸟叫的 AI 角色扮演页</h1>
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="menu-btn" type="button" aria-label="打开对话列表" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+
+        <div class="model-badge" translate="no" aria-label="当前模型：鸡䴙䴘 4o 鸣叫版">
+          <span class="model-name">鸡䴙䴘 4o</span>
+          <span class="model-sub">鸣叫版</span>
+        </div>
+
+        <p class="topbar-status" id="dataset-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="dataset-status-text">正在唤醒鸟儿…</span>
+        </p>
+
+        <button class="icon-btn mobile-only" id="mobile-new-chat" type="button" aria-label="开始新对话">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+        </button>
+      </header>
+
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="chat-inner" id="chat-inner">
+          <section class="hero" id="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+              <h2 class="hero-title" id="hero-title">有什么可以帮您？</h2>
+              <p class="hero-sub">尽管问。鸡䴙䴘不负责回答，只负责从 <span id="hero-species-count">25</span> 种鸟里挑一段真鸟叫，放给您听。</p>
+            </div>
+
+            <div class="hero-art">
+              <svg class="grebe-art" viewBox="0 0 360 300" role="img" aria-labelledby="grebe-title">
+                <title id="grebe-title">一只小䴙䴘背着雏鸟浮在水面上，旁边的气泡里泛起声波</title>
+                <ellipse cx="182" cy="250" rx="152" ry="27" fill="#D6E3DA"/>
+                <ellipse cx="182" cy="250" rx="126" ry="18" fill="none" stroke="#2F6F66" stroke-width="2.5" opacity=".26"/>
+                <path d="M40 24 H102 A22 22 0 0 1 124 46 V62 A22 22 0 0 1 102 84 H88 L72 104 L68 84 H40 A22 22 0 0 1 18 62 V46 A22 22 0 0 1 40 24 Z" fill="#FBFCF8" stroke="#152A24" stroke-opacity=".14" stroke-width="2" stroke-linejoin="round"/>
+                <g class="bubble-bars">
+                  <rect class="bubble-bar" x="37" y="47" width="5" height="14" rx="2.5" fill="#B4532A"/>
+                  <rect class="bubble-bar" x="47" y="42" width="5" height="24" rx="2.5" fill="#173B33"/>
+                  <rect class="bubble-bar" x="57" y="36" width="5" height="36" rx="2.5" fill="#B4532A"/>
+                  <rect class="bubble-bar" x="67" y="44" width="5" height="20" rx="2.5" fill="#EFBE4D"/>
+                  <rect class="bubble-bar" x="77" y="32" width="5" height="44" rx="2.5" fill="#B4532A"/>
+                  <rect class="bubble-bar" x="87" y="40" width="5" height="28" rx="2.5" fill="#173B33"/>
+                  <rect class="bubble-bar" x="97" y="46" width="5" height="16" rx="2.5" fill="#B4532A"/>
+                </g>
+                <g class="grebe-tail">
+                  <circle cx="268" cy="196" r="15" fill="#EFE3C9"/>
+                  <circle cx="282" cy="207" r="11" fill="#EFE3C9"/>
+                  <circle cx="262" cy="212" r="11" fill="#E7D8BC"/>
+                </g>
+                <g class="grebe-chick">
+                  <ellipse cx="250" cy="150" rx="21" ry="17" fill="#EFE3C9"/>
+                  <circle cx="236" cy="128" r="17" fill="#EFE3C9"/>
+                  <path d="M226 116c-4 8-4 17 0 25" fill="none" stroke="#2A201B" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M236 114c-4 9-4 19 0 27" fill="none" stroke="#2A201B" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M224 133l-15 4 15 5z" fill="#2A201B"/>
+                  <circle cx="230" cy="128" r="2.2" fill="#14100D"/>
+                </g>
+                <ellipse cx="198" cy="190" rx="83" ry="41" fill="#2A201B" transform="rotate(-5 198 190)"/>
+                <ellipse cx="188" cy="207" rx="76" ry="38" fill="#B4532A" transform="rotate(-4 188 207)"/>
+                <ellipse cx="178" cy="228" rx="52" ry="15" fill="#EAD9BB" opacity=".75" transform="rotate(-4 178 228)"/>
+                <ellipse cx="148" cy="164" rx="34" ry="32" fill="#B4532A"/>
+                <circle cx="128" cy="122" r="38" fill="#B4532A"/>
+                <path d="M91 120c2-21 18-36 37-36s35 15 37 36c-8-10-21-15-37-15s-29 5-37 15z" fill="#2A201B"/>
+                <path d="M95 120c-16 2-34 8-48 15 16 6 33 8 48 6 4-1 6-5 6-9s-2-10-6-12z" fill="#2A201B"/>
+                <path d="M94 134c5-1 10-1 14 0-3 5-8 7-14 5z" fill="#EFBE4D"/>
+                <circle cx="113" cy="114" r="6.6" fill="#F4D46A"/>
+                <circle cx="111.5" cy="114.3" r="3.1" fill="#14100D"/>
+                <circle cx="110.4" cy="113.1" r="1.1" fill="#FBFCF8"/>
+                <path d="M30 248c22 22 92 34 152 34s130-12 152-34c-30 11-92 18-152 18s-122-7-152-18z" fill="#D6E3DA"/>
+                <path d="M74 266c28 9 68 13 108 13s80-4 108-13" fill="none" stroke="#FBFCF8" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+                <path d="M112 279c22 4 48 6 72 6s50-2 72-6" fill="none" stroke="#2F6F66" stroke-width="2.5" stroke-linecap="round" opacity=".3"/>
+              </svg>
+            </div>
+
+            <div class="suggestions" id="suggestions" aria-label="试试这些问题">
+              <button class="suggestion" type="button" data-prompt="帮我写一份年终总结">
+                <span>帮我写一份年终总结</span>
+                <svg class="icon suggestion-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+              </button>
+              <button class="suggestion" type="button" data-prompt="用三句话解释量子力学">
+                <span>用三句话解释量子力学</span>
+                <svg class="icon suggestion-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+              </button>
+              <button class="suggestion" type="button" data-prompt="周末去哪儿玩？">
+                <span>周末去哪儿玩？</span>
+                <svg class="icon suggestion-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+              </button>
+              <button class="suggestion" type="button" data-prompt="你会取代人类吗？">
+                <span>你会取代人类吗？</span>
+                <svg class="icon suggestion-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <form class="composer" id="composer-form" autocomplete="off" novalidate>
+          <label class="sr-only" for="composer-input">给鸡䴙䴘发消息</label>
+          <textarea id="composer-input" name="message" rows="1" maxlength="2000" placeholder="给鸡䴙䴘发消息…" enterkeyhint="send" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+          <div class="composer-tools">
+            <span class="char-count" id="char-count" aria-hidden="true" hidden></span>
+            <button class="send-btn" id="send-btn" type="submit" aria-label="发送消息" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+            </button>
+          </div>
+        </form>
+        <p class="microcopy">鸡䴙䴘不会聊天，只会随机播放真实鸟鸣。鸟语翻译纯属恶搞。</p>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+        <span id="toast-msg"></span>
+        <button class="toast-action" id="toast-action" type="button" hidden></button>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="gallery-dialog" aria-labelledby="gallery-title">
+    <div class="sheet-inner">
+      <header class="sheet-head">
+        <div>
+          <h2 id="gallery-title">鸟鸣图鉴</h2>
+          <p class="sheet-sub" id="gallery-sub">25 种鸟 · 71 段真实鸣叫</p>
+        </div>
+        <button class="icon-btn sheet-close" type="button" data-close-dialog aria-label="关闭图鉴">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <div class="gallery-tools">
+        <label class="search-box">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="sr-only">按名字筛选鸟类</span>
+          <input type="search" id="gallery-search" name="q" placeholder="按名字筛选，比如“鸫”…" enterkeyhint="search" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="gallery-result" id="gallery-result" role="status" aria-live="polite"></p>
+      </div>
+
+      <ul class="gallery-list" id="gallery-list"></ul>
+      <p class="gallery-empty" id="gallery-empty" hidden>没有找到这种鸟，换个名字试试。</p>
+
+      <footer class="sheet-foot">
+        <p class="gallery-player-note" id="gallery-player-note" role="status" aria-live="polite" hidden></p>
+        <p>全部录音来自 iNaturalist 的研究级观察记录，仅选用 CC0 / CC BY / CC BY-SA 许可。片段经过剪辑与转码，完整署名见 <a href="dataset/CREDITS.md" target="_blank" rel="noopener">录音署名表</a>。</p>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="sheet sheet-about" id="about-dialog" aria-labelledby="about-title">
+    <div class="sheet-inner">
+      <header class="sheet-head">
+        <div>
+          <h2 id="about-title">关于鸡䴙䴘</h2>
+          <p class="sheet-sub">一个只会鸟叫的 AI 角色扮演页</p>
+        </div>
+        <button class="icon-btn sheet-close" type="button" data-close-dialog aria-label="关闭关于">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <div class="about-body">
+        <p class="about-lead">chat鸡䴙䴘是一个一本正经的恶搞项目：界面看起来像 AI 聊天助手，但它一个字都不会回，只会随机播放一段真实鸟鸣。</p>
+
+        <h3>它是怎么工作的？</h3>
+        <p>你输入的内容只会在对话里原样显示，不会发送给任何服务器，也不调用任何大模型。页面从本地的 <code>dataset/</code> 文件夹里随机挑一段 MP3，再配上一句随机的“鸟语翻译”回复你。对话记录只保存在你自己的浏览器里。</p>
+
+        <h3>鸟鸣从哪里来？</h3>
+        <p>全部 <span id="about-species-count">25</span> 种、<span id="about-clip-count">71</span> 段录音来自 <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a> 上由观鸟者上传、社区鉴定为“研究级”的观察记录，仅选用 CC0、CC BY、CC BY-SA 许可的音频；片段经过自动剪辑、响度归一与转码。完整署名见 <a href="dataset/CREDITS.md" target="_blank" rel="noopener">录音署名表</a>。</p>
+
+        <h3>关于“鸟语翻译”</h3>
+        <p>翻译是写死在代码里的段子，不代表鸟的真实意思，也不构成任何观鸟或科研建议。</p>
+
+        <p class="about-fine">本项目与 OpenAI 没有任何关系；名称里的“鸡䴙䴘”只是对 GPT 发音的谐音恶搞。代码以 MIT 许可开源，鸟鸣录音遵循各自的 CC 许可。</p>
+
+        <div class="about-actions">
+          <a class="btn-ghost" id="about-repo-link" href="https://github.com/" target="_blank" rel="noopener" hidden>
+            <span>在 GitHub 查看源码</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+          <a class="btn-ghost" href="dataset/CREDITS.md" target="_blank" rel="noopener">
+            <span>查看录音署名</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="sr-only" id="sr-announcer" aria-live="polite"></div>
+</body>
+</html>
